@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Page not found · Capital Counties Digital Resource Network</title>
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#123D59" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <script>
+      // GitHub Pages serves this file for any unknown path, so links must be absolute to the site root.
+      (function () {
+        var parts = location.pathname.split('/')
+        // On a project site (user.github.io/repo/...) the first segment is the repo name.
+        var root = location.hostname.endsWith('github.io') && parts[1] ? '/' + parts[1] + '/' : '/'
+        document.write('<base href="' + root + '">')
+      })()
+    </script>
+  </head>
+  <body data-page="">
+    <a href="#main" class="skip-link">Skip to main content</a>
+    <header data-shell="header"></header>
+
+    <main id="main" tabindex="-1">
+      <div class="container">
+        <div class="not-found">
+          <p class="eyebrow">404</p>
+          <h1>Page not found</h1>
+          <p>The page you were looking for does not exist or may have moved.</p>
+          <div class="actions">
+            <a class="btn btn--primary" href="index.html">Go to the homepage</a>
+            <a class="btn btn--secondary" href="directory.html">Open the directory</a>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer data-shell="footer"></footer>
+
+    <script src="js/common.js"></script>
+  </body>
+</html>

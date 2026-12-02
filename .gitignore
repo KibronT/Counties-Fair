@@ -1,39 +1,12 @@
-# Logs
-logs
-*.log
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-lerna-debug.log*
-
-# Dependencies and build output
-node_modules
-dist
-dist-ssr
-*.local
-.vite
-
-# Editor directories and files
+# macOS / editors
+.DS_Store
 .vscode/*
 !.vscode/extensions.json
 .idea
-.DS_Store
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?
 
-# Private import output (contains participant emails/phones). Never commit.
-data-import/output/
-data-import/*.csv
-!data-import/participants.template.csv
-
-# Source roster workbooks: contain participant names, emails and phones. Never commit.
+# Roster workbooks and private import output: contain participant names, emails and phones. Never commit.
 *.xlsm
 *.xlsx
 *.xls
-data-import/source/
-# Note: src/data/imported/organizations.json (organization-level public data, no
-# personal details) IS committed so the GitHub Pages build can include it.
+*.csv
+data-private/

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Organization Directory · Capital Counties Digital Resource Network</title>
+    <meta name="description" content="Search and filter the organizations that took part in the Capital Counties Digital Resource Fair by assistance status, location, and populations served." />
+    <meta name="theme-color" content="#123D59" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-page="directory">
+    <a href="#main" class="skip-link">Skip to main content</a>
+    <header data-shell="header"></header>
+    <div data-shell="banner"></div>
+
+    <main id="main" tabindex="-1">
+      <div class="container page-top">
+        <div class="section-heading">
+          <h1>Organization Directory</h1>
+          <p>Organizations that took part in the Capital Counties Digital Resource Fair across Montgomery, Prince George's, and Frederick counties. Listings reflect what each organization reported at the event and are awaiting verification.</p>
+        </div>
+
+        <form id="search-form" class="search-block" role="search">
+          <div class="field">
+            <label for="search">Search organizations</label>
+            <div class="input-wrap">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input id="search" class="input" type="search" placeholder="Search by organization name, county, or population served" autocomplete="off" />
+            </div>
+            <p class="hint">Results update as you type. No need to press Enter.</p>
+          </div>
+        </form>
+
+        <div id="directory" class="directory">
+          <div>
+            <div class="filters-toggle">
+              <button type="button" id="filters-toggle" class="btn btn--secondary" aria-expanded="false" aria-controls="filters">Show filters</button>
+            </div>
+            <aside id="filters" class="filters" aria-label="Directory filters" hidden></aside>
+          </div>
+
+          <section class="results" aria-labelledby="results-heading">
+            <h2 id="results-heading" class="sr-only" tabindex="-1">Results</h2>
+            <div id="intent" class="intent" hidden></div>
+            <div class="results-header">
+              <p id="count" class="results-header__count" aria-hidden="true"></p>
+              <p id="live" role="status" aria-live="polite" class="sr-only"></p>
+              <div class="sort">
+                <label for="sort"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 16-4 4-4-4"/><path d="M17 20V4"/><path d="m3 8 4-4 4 4"/><path d="M7 4v16"/></svg>Sort by</label>
+                <select id="sort">
+                  <option value="name-asc">Name (A to Z)</option>
+                  <option value="name-desc">Name (Z to A)</option>
+                </select>
+              </div>
+            </div>
+            <ul id="chips" class="active-chips" aria-label="Active filters" hidden></ul>
+            <div id="results" class="results__grid"></div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <footer data-shell="footer"></footer>
+
+    <script src="data/organizations.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/directory.js"></script>
+  </body>
+</html>
