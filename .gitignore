@@ -30,10 +30,10 @@ data-import/output/
 data-import/*.csv
 !data-import/participants.template.csv
 
-# Source roster workbooks and generated public roster data. Contain or derive from
-# participant information; keep out of version control until publication is approved.
+# Source roster workbooks: contain participant names, emails and phones. Never commit.
 *.xlsm
 *.xlsx
 *.xls
 data-import/source/
-src/data/imported/organizations.json
+# Note: src/data/imported/organizations.json (organization-level public data, no
+# personal details) IS committed so the GitHub Pages build can include it.
