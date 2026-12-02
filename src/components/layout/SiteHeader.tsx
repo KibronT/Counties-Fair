@@ -33,7 +33,7 @@ export function SiteHeader() {
     )
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur-sm">
+    <header className="sticky top-0 z-40 border-b border-line bg-white">
       <Container className="flex h-16 items-center justify-between gap-4">
         <Logo />
         <nav aria-label="Primary" className="hidden md:block">

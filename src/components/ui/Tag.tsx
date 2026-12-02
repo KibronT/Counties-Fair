@@ -1,12 +1,12 @@
 import type { ReactNode } from 'react'
 import { cn } from '../../utils/cn.ts'
 
-type Tone = 'neutral' | 'teal' | 'gold' | 'outline'
+type Tone = 'neutral' | 'teal' | 'navy' | 'outline'
 
 const tones: Record<Tone, string> = {
   neutral: 'bg-surface text-ink border-line',
   teal: 'bg-pale text-navy border-pale-dark',
-  gold: 'bg-gold-light text-gold-dark border-[#EBD3AE]',
+  navy: 'bg-white text-navy border-navy',
   outline: 'bg-white text-ink-muted border-line',
 }
 

@@ -10,13 +10,12 @@ interface ProfileSectionProps {
   isEmpty?: boolean
 }
 
+/** A profile section: heading plus body, separated from neighbors by a rule rather than a box. */
 export function ProfileSection({ title, icon: Icon, children, emptyMessage, isEmpty = false }: ProfileSectionProps) {
+  const id = `section-${title.replace(/[^a-z0-9]+/gi, '-').toLowerCase()}`
   return (
-    <section className="rounded-lg border border-line bg-white p-5 sm:p-6" aria-labelledby={`section-${title.replace(/\s+/g, '-').toLowerCase()}`}>
-      <h2
-        id={`section-${title.replace(/\s+/g, '-').toLowerCase()}`}
-        className="flex items-center gap-2 text-lg font-bold text-navy"
-      >
+    <section className="border-t border-line py-6 first:border-t-0 first:pt-0" aria-labelledby={id}>
+      <h2 id={id} className="flex items-center gap-2 text-xl font-bold text-navy">
         {Icon && <Icon size={20} className="text-teal-dark" aria-hidden="true" />}
         {title}
       </h2>

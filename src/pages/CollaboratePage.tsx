@@ -125,7 +125,7 @@ export function CollaboratePage() {
                   <span className="block text-lg font-bold leading-snug text-navy">{title}</span>
                   <span className="mt-1 block text-sm text-ink-muted">{body}</span>
                   {demo && (
-                    <span className="mt-2 inline-block rounded-sm border border-gold/60 bg-gold-light px-1.5 py-0.5 text-xs font-semibold text-gold-dark">
+                    <span className="mt-2 inline-block rounded-sm border border-dashed border-line-strong bg-white px-1.5 py-0.5 text-xs font-semibold text-ink-muted">
                       Demo scenario
                     </span>
                   )}
@@ -134,7 +134,7 @@ export function CollaboratePage() {
               </>
             )
             const classes =
-              'flex h-full w-full items-start gap-3 rounded-lg border bg-white p-5 text-left transition-colors hover:border-teal'
+              'flex h-full w-full items-start gap-3 rounded-md border bg-white p-5 text-left transition-colors hover:border-navy'
             return (
               <li key={id} className="min-w-0">
                 {to ? (
@@ -157,7 +157,7 @@ export function CollaboratePage() {
           })}
         </ul>
 
-        <div id={communityId} className={cn('mt-4 rounded-lg border border-teal/40 bg-pale p-5', communityOpen ? 'block' : 'hidden')}>
+        <div id={communityId} className={cn('mt-4 rounded-md border border-teal/40 bg-pale p-5', communityOpen ? 'block' : 'hidden')}>
           <h3 className="text-base font-bold text-navy">Which community do you want to reach or support?</h3>
           <ul className="mt-3 flex flex-wrap gap-2">
             {POPULATIONS.map((p) => (
@@ -182,7 +182,7 @@ export function CollaboratePage() {
         />
         <div className="mt-6 grid gap-4 md:grid-cols-2">
           {SCENARIOS.map((s) => (
-            <article key={s.title} className="rounded-lg border border-line bg-white p-5">
+            <article key={s.title} className="border-t-2 border-navy pt-4">
               <h3 className="text-lg font-bold text-navy">{s.title}</h3>
               <p className="mt-2 text-ink">{s.body}</p>
               <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm">
@@ -200,7 +200,7 @@ export function CollaboratePage() {
         </div>
       </section>
 
-      <section className="mt-14 rounded-lg border border-line bg-white p-6" aria-labelledby="next-heading">
+      <section className="mt-14 border-t border-line pt-8" aria-labelledby="next-heading">
         <h2 id="next-heading" className="text-xl font-bold text-navy">
           A guided way to discover partners, not a social network
         </h2>

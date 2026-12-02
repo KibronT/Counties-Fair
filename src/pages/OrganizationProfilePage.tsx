@@ -50,7 +50,7 @@ export function OrganizationProfilePage() {
         </Link>
       </nav>
 
-      <header className="mt-4 border-b border-line pb-6">
+      <header className="mt-4 border-b-2 border-navy pb-6">
         <StatusBadges organization={org} size="md" />
         <h1 className="mt-3 text-3xl font-bold text-navy sm:text-4xl">{org.name}</h1>
         <p className="mt-2 flex items-start gap-1.5 text-base text-ink-muted">
@@ -67,8 +67,10 @@ export function OrganizationProfilePage() {
       </header>
 
       <div className="mt-6 grid gap-6 lg:grid-cols-[1fr_340px]">
-        <div className="space-y-6">
-          <RecordStatusNotice status={org.recordStatus} source={org.source} />
+        <div>
+          <div className="mb-6">
+            <RecordStatusNotice status={org.recordStatus} source={org.source} />
+          </div>
 
           <ProfileSection title="About the organization" icon={BookOpen} isEmpty={!org.description} emptyMessage="A description has not yet been provided by this organization.">
             <p className="text-base leading-7 text-ink">{org.description}</p>
@@ -90,7 +92,7 @@ export function OrganizationProfilePage() {
             isEmpty={org.requestedServices.length === 0 && !org.seekingDetail}
             emptyMessage={org.seekingAssistance ? 'Requested assistance has not yet been detailed.' : 'This organization has not listed assistance it is seeking.'}
           >
-            <TagList items={org.requestedServices.map(supportAreaLabel)} tone="gold" label="Assistance sought" />
+            <TagList items={org.requestedServices.map(supportAreaLabel)} tone="navy" label="Assistance sought" />
             {org.seekingDetail && <p className="mt-3 text-base leading-7 text-ink">{org.seekingDetail}</p>}
           </ProfileSection>
 
@@ -105,7 +107,7 @@ export function OrganizationProfilePage() {
             emptyMessage="Collaboration interests have not yet been recorded for this organization."
           >
             {isDemo && (
-              <p className="mb-3 text-sm text-gold-dark">
+              <p className="mb-3 text-sm font-semibold text-ink-muted">
                 Illustrative examples for this fictional organization. Not a record of actual partnerships.
               </p>
             )}
@@ -120,7 +122,7 @@ export function OrganizationProfilePage() {
         <aside className="space-y-6 lg:sticky lg:top-20 lg:self-start" aria-label="Contact and related searches">
           <ContactSection organization={org} />
 
-          <section className="rounded-lg border border-line bg-surface p-5" aria-labelledby="related-heading">
+          <section className="rounded-md border border-line bg-white p-5" aria-labelledby="related-heading">
             <h2 id="related-heading" className="text-base font-bold text-navy">
               Find similar organizations
             </h2>

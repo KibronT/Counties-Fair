@@ -70,7 +70,7 @@ export function AboutPage() {
             </p>
           </section>
 
-          <section aria-labelledby="prototype-heading" className="rounded-lg border border-gold/60 bg-gold-light p-6 text-base leading-7 text-gold-dark">
+          <section aria-labelledby="prototype-heading" className="rounded-md border border-teal/40 bg-pale p-6 text-base leading-7 text-ink">
             <h2 id="prototype-heading" className="text-xl font-bold">
               About this prototype
             </h2>
@@ -89,7 +89,7 @@ export function AboutPage() {
         </div>
 
         <aside className="space-y-6 lg:sticky lg:top-20 lg:self-start">
-          <section className="rounded-lg border border-line bg-white p-5" aria-labelledby="start-heading">
+          <section className="rounded-md border border-line bg-white p-5" aria-labelledby="start-heading">
             <h2 id="start-heading" className="text-base font-bold text-navy">
               Start exploring
             </h2>
@@ -104,7 +104,7 @@ export function AboutPage() {
               </ButtonLink>
             </div>
           </section>
-          <section className="rounded-lg border border-line bg-surface p-5 text-sm leading-6 text-ink" aria-labelledby="data-heading">
+          <section className="rounded-md border border-line bg-surface p-5 text-sm leading-6 text-ink" aria-labelledby="data-heading">
             <h2 id="data-heading" className="text-base font-bold text-navy">
               How listings are labeled
             </h2>

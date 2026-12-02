@@ -44,18 +44,13 @@ export function IntentBanner({ intent, onDismiss }: IntentBannerProps) {
         <p className="font-semibold">{msg.title}</p>
         <p className="mt-0.5">{msg.body}</p>
         {msg.demo && (
-          <p className="mt-1 text-gold-dark">
-            Curriculum development is an illustrative category in this prototype. The organizations shown are demo
-            records, not confirmed event participants.
+          <p className="mt-1 font-semibold">
+            Demo scenario: curriculum development is an illustrative category in this prototype. The organizations
+            shown are sample records, not confirmed event participants.
           </p>
         )}
       </div>
-      <button
-        type="button"
-        onClick={onDismiss}
-        className="rounded-sm p-1 text-navy hover:bg-pale-dark"
-        aria-label="Dismiss this note"
-      >
+      <button type="button" onClick={onDismiss} className="rounded-sm p-1 text-navy hover:bg-pale-dark" aria-label="Dismiss this note">
         <X size={16} aria-hidden="true" />
       </button>
     </div>

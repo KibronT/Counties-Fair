@@ -10,11 +10,11 @@ interface StatusBadgesProps {
 /**
  * Seeking / Providing badges. Both badges are shown for organizations that do
  * both. Every badge carries text and an icon, so status is never conveyed by
- * color alone.
+ * color alone: "Providing" is a filled chip, "Seeking" is an outlined chip.
  */
 export function StatusBadges({ organization, size = 'sm' }: StatusBadgesProps) {
   const { seekingAssistance, providingAssistance } = organization
-  const sizeClasses = size === 'md' ? 'px-2.5 py-1 text-sm' : 'px-2 py-0.5 text-xs'
+  const sizeClasses = size === 'md' ? 'px-2.5 py-1 text-sm' : 'px-2 py-0.5 text-[13px]'
   const iconSize = size === 'md' ? 16 : 14
 
   if (!seekingAssistance && !providingAssistance) {
@@ -28,22 +28,14 @@ export function StatusBadges({ organization, size = 'sm' }: StatusBadgesProps) {
   return (
     <div className="flex flex-wrap gap-1.5">
       {providingAssistance && (
-        <span
-          className={cn(
-            'inline-flex items-center gap-1 rounded-sm border border-teal/40 bg-pale font-semibold text-navy uppercase tracking-wide',
-            sizeClasses,
-          )}
-        >
+        <span className={cn('inline-flex items-center gap-1 rounded-sm bg-navy font-semibold text-white', sizeClasses)}>
           <HandHelping size={iconSize} aria-hidden="true" />
           Providing
         </span>
       )}
       {seekingAssistance && (
         <span
-          className={cn(
-            'inline-flex items-center gap-1 rounded-sm border border-gold/60 bg-gold-light font-semibold text-gold-dark uppercase tracking-wide',
-            sizeClasses,
-          )}
+          className={cn('inline-flex items-center gap-1 rounded-sm border border-navy bg-white font-semibold text-navy', sizeClasses)}
         >
           <Handshake size={iconSize} aria-hidden="true" />
           Seeking
@@ -52,4 +44,3 @@ export function StatusBadges({ organization, size = 'sm' }: StatusBadgesProps) {
     </div>
   )
 }
-

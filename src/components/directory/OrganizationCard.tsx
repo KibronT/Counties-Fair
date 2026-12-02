@@ -25,7 +25,7 @@ export function OrganizationCard({ organization: org, headingLevel = 'h3' }: Org
   const locationText = org.counties.length > 0 ? org.counties.map(countyLabel).join(' · ') : 'Location not recorded'
 
   return (
-    <article className="flex h-full flex-col rounded-lg border border-line bg-white p-5 transition-colors hover:border-teal">
+    <article className="flex h-full flex-col rounded-md border border-line bg-white p-5 transition-colors hover:border-navy">
       <div className="flex flex-wrap items-start justify-between gap-2">
         <StatusBadges organization={org} />
         <RecordStatusTag status={org.recordStatus} />
@@ -64,7 +64,7 @@ export function OrganizationCard({ organization: org, headingLevel = 'h3' }: Org
         )}
         {org.requestedServices.length > 0 && (
           <div className="flex gap-2">
-            <dt className="shrink-0 font-semibold text-gold-dark">Seeking:</dt>
+            <dt className="shrink-0 font-semibold text-navy">Seeking:</dt>
             <dd className="text-ink">{joinLabels(org.requestedServices.map(supportAreaLabel))}</dd>
           </div>
         )}

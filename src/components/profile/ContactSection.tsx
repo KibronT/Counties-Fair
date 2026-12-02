@@ -12,7 +12,7 @@ export function ContactSection({ organization: org }: { organization: Organizati
   const extraContacts = approved ? org.additionalContacts.filter((c) => c.name || c.email || c.phone) : []
 
   return (
-    <section className="rounded-lg border border-line bg-white p-5 sm:p-6" aria-labelledby="section-contact">
+    <section className="rounded-md border border-line bg-surface p-5" aria-labelledby="section-contact">
       <h2 id="section-contact" className="flex items-center gap-2 text-lg font-bold text-navy">
         <Mail size={20} className="text-teal-dark" aria-hidden="true" />
         Contact
@@ -94,7 +94,7 @@ export function ContactSection({ organization: org }: { organization: Organizati
         )}
 
         {!hasPerson && (
-          <p className="flex items-start gap-2 rounded-md border border-line bg-surface px-3 py-2 text-sm text-ink">
+          <p className="flex items-start gap-2 rounded-md border border-line bg-white px-3 py-2 text-sm text-ink">
             <Info size={18} className="mt-0.5 shrink-0 text-teal-dark" aria-hidden="true" />
             <span>Public contact information has not yet been confirmed.</span>
           </p>

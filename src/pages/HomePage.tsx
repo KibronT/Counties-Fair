@@ -1,12 +1,22 @@
 import { ArrowRight, Compass, HandHelping, Handshake, Link2, ListFilter, Mail, Search } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { Container } from '../components/layout/Container.tsx'
+import { HeroSearch } from '../components/home/HeroSearch.tsx'
 import { ButtonLink } from '../components/ui/Button.tsx'
 import { SectionHeading } from '../components/ui/SectionHeading.tsx'
 import { OrganizationGrid } from '../components/directory/OrganizationGrid.tsx'
 import { getFeaturedOrganizations, organizations } from '../data/organizations.ts'
 import { directoryPath } from '../utils/urlState.ts'
 import { usePageTitle } from '../hooks/usePageTitle.ts'
+
+const QUICK_LINKS = [
+  { label: 'Training providers', to: directoryPath({ activity: 'providing', supportAreas: ['digital-literacy', 'computer-training'] }) },
+  { label: 'Organizations seeking help', to: directoryPath({ activity: 'seeking' }) },
+  { label: 'Device programs', to: directoryPath({ supportAreas: ['device-assistance'] }) },
+  { label: 'AI education', to: directoryPath({ supportAreas: ['ai-education'] }) },
+  { label: 'Serving older adults', to: directoryPath({ populations: ['older-adults'] }) },
+  { label: 'Serving English learners', to: directoryPath({ populations: ['english-learners'] }) },
+]
 
 const IDEAS = [
   {
@@ -42,8 +52,8 @@ const STEPS = [
 const SHORTCUTS = [
   { label: 'Training providers in Montgomery County', to: directoryPath({ activity: 'providing', county: 'montgomery', supportAreas: ['digital-literacy', 'computer-training'] }) },
   { label: "Organizations seeking help in Prince George's County", to: directoryPath({ activity: 'seeking', county: 'prince-georges' }) },
-  { label: 'Organizations serving older adults', to: directoryPath({ populations: ['older-adults'] }) },
-  { label: 'Device assistance across the region', to: directoryPath({ supportAreas: ['device-assistance'] }) },
+  { label: 'Rural organizations in Frederick County', to: directoryPath({ county: 'frederick', populations: ['rural'] }) },
+  { label: 'Organizations that both provide and seek assistance', to: directoryPath({ activity: 'both' }) },
 ]
 
 export function HomePage() {
@@ -52,71 +62,63 @@ export function HomePage() {
 
   return (
     <>
-      {/* Hero: compact, text-led, no stock imagery */}
-      <section className="border-b border-line bg-white">
-        <Container className="grid gap-10 py-12 lg:grid-cols-[3fr_2fr] lg:items-center lg:py-16">
-          <div>
-            <p className="text-sm font-semibold uppercase tracking-wide text-teal-dark">Capital Counties Digital Resource Network</p>
-            <h1 className="mt-2 text-4xl font-bold leading-tight text-navy sm:text-5xl">
+      {/* Hero: navy band with the directory search built in */}
+      <section className="bg-navy text-white" aria-labelledby="hero-heading">
+        <Container className="py-12 lg:py-16">
+          <div className="max-w-3xl">
+            <h1 id="hero-heading" className="text-4xl font-bold leading-[1.1] sm:text-5xl lg:text-[3.25rem]">
               Connecting organizations. Expanding digital opportunity.
             </h1>
-            <p className="mt-4 max-w-2xl text-lg text-ink-muted sm:text-xl">
+            <p className="mt-4 max-w-2xl text-lg text-pale sm:text-xl">
               Find digital resource providers, connect with community partners, and build collaborations across
               Maryland&rsquo;s Capital Region.
             </p>
-            <div className="mt-7 flex flex-wrap gap-3">
-              <ButtonLink to="/directory">
-                Explore Organizations
-                <ArrowRight size={18} aria-hidden="true" />
-              </ButtonLink>
-              <ButtonLink to="/collaborate" variant="secondary">
-                Find a Partner
-              </ButtonLink>
-            </div>
           </div>
-
-          <aside className="rounded-lg border border-line bg-surface p-5" aria-labelledby="who-heading">
-            <h2 id="who-heading" className="text-base font-bold text-navy">
-              Who this network is for
-            </h2>
-            <ul className="mt-3 space-y-2 text-base text-ink">
-              <li className="flex gap-2">
-                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-teal" aria-hidden="true" />
-                Nonprofits and community organizations
-              </li>
-              <li className="flex gap-2">
-                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-teal" aria-hidden="true" />
-                Government agencies and libraries
-              </li>
-              <li className="flex gap-2">
-                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-teal" aria-hidden="true" />
-                Schools, colleges, and training providers
-              </li>
-              <li className="flex gap-2">
-                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-teal" aria-hidden="true" />
-                Technology and device programs
-              </li>
-            </ul>
-            <p className="mt-4 border-t border-line pt-3 text-sm text-ink-muted">
-              The key question the directory answers: <em>Who can help my organization, and who could my organization help?</em>
-            </p>
-          </aside>
+          <div className="mt-8 max-w-4xl">
+            <HeroSearch />
+          </div>
+          <div className="mt-5 flex flex-wrap items-center gap-x-2 gap-y-2 text-sm">
+            <span className="text-pale/80">Common searches:</span>
+            {QUICK_LINKS.map((q) => (
+              <Link
+                key={q.to}
+                to={q.to}
+                className="rounded-sm border border-white/30 px-2.5 py-1 font-semibold text-white hover:border-white hover:bg-white/10"
+              >
+                {q.label}
+              </Link>
+            ))}
+          </div>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <ButtonLink to="/directory" variant="secondary">
+              Explore Organizations
+              <ArrowRight size={18} aria-hidden="true" />
+            </ButtonLink>
+            <Link
+              to="/collaborate"
+              className="inline-flex items-center gap-2 rounded-md border border-white/40 px-4 py-2.5 font-semibold text-white hover:bg-white/10"
+            >
+              Find a Partner
+            </Link>
+          </div>
         </Container>
       </section>
 
-      {/* Three ideas */}
-      <section aria-labelledby="ideas-heading">
+      {/* Three ideas: editorial columns with rules, not boxes */}
+      <section aria-labelledby="ideas-heading" className="border-b border-line">
         <Container className="py-12">
           <h2 id="ideas-heading" className="sr-only">
             What you can do here
           </h2>
-          <div className="grid gap-px overflow-hidden rounded-lg border border-line bg-line md:grid-cols-3">
+          <div className="grid gap-8 md:grid-cols-3 md:gap-10">
             {IDEAS.map(({ icon: Icon, title, body, to, linkLabel }) => (
-              <div key={title} className="flex flex-col bg-white p-6">
-                <Icon size={26} className="text-teal-dark" aria-hidden="true" />
-                <h3 className="mt-3 text-xl font-bold text-navy">{title}</h3>
-                <p className="mt-2 flex-1 text-ink">{body}</p>
-                <Link to={to} className="mt-4 inline-flex items-center gap-1.5 font-semibold text-teal-dark hover:underline">
+              <div key={title} className="border-t-2 border-navy pt-5">
+                <div className="flex items-center gap-2.5">
+                  <Icon size={22} className="text-teal-dark" aria-hidden="true" />
+                  <h3 className="text-xl font-bold text-navy">{title}</h3>
+                </div>
+                <p className="mt-2 text-ink">{body}</p>
+                <Link to={to} className="mt-3 inline-flex items-center gap-1.5 font-semibold text-teal-dark hover:underline">
                   {linkLabel}
                   <ArrowRight size={16} aria-hidden="true" />
                 </Link>
@@ -127,13 +129,15 @@ export function HomePage() {
       </section>
 
       {/* How it works + shareable searches */}
-      <section className="border-y border-line bg-white" aria-labelledby="how-heading">
-        <Container className="grid gap-10 py-12 lg:grid-cols-[3fr_2fr]">
+      <section aria-labelledby="how-heading">
+        <Container className="grid gap-12 py-12 lg:grid-cols-[3fr_2fr] lg:gap-16">
           <div>
-            <SectionHeading title="How the network works" />
-            <ol className="mt-6 space-y-5">
+            <h2 id="how-heading" className="text-2xl font-bold text-navy sm:text-3xl">
+              How the network works
+            </h2>
+            <ol className="mt-6 divide-y divide-line">
               {STEPS.map(({ icon: Icon, title, body }, index) => (
-                <li key={title} className="flex gap-4">
+                <li key={title} className="flex gap-4 py-4 first:pt-0">
                   <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-navy text-base font-bold text-white" aria-hidden="true">
                     {index + 1}
                   </span>
@@ -148,17 +152,17 @@ export function HomePage() {
               ))}
             </ol>
           </div>
-          <div className="rounded-lg border border-line bg-surface p-5">
-            <h3 className="text-lg font-bold text-navy">Shareable searches</h3>
-            <p className="mt-1 text-sm text-ink-muted">
+          <div className="lg:border-l lg:border-line lg:pl-10">
+            <h2 className="text-2xl font-bold text-navy sm:text-3xl">Shareable searches</h2>
+            <p className="mt-2 text-ink-muted">
               Every filtered view has its own link, so a search can be sent to a colleague or another organization.
             </p>
-            <ul className="mt-4 space-y-2">
+            <ul className="mt-4 divide-y divide-line">
               {SHORTCUTS.map((s) => (
                 <li key={s.to}>
-                  <Link to={s.to} className="inline-flex items-center gap-1.5 font-semibold text-teal-dark hover:underline">
-                    <ArrowRight size={16} aria-hidden="true" />
+                  <Link to={s.to} className="flex items-center justify-between gap-3 py-3 font-semibold text-teal-dark hover:underline">
                     {s.label}
+                    <ArrowRight size={16} className="shrink-0" aria-hidden="true" />
                   </Link>
                 </li>
               ))}
@@ -168,7 +172,7 @@ export function HomePage() {
       </section>
 
       {/* Featured organizations */}
-      <section aria-labelledby="featured-heading">
+      <section aria-labelledby="featured-heading" className="bg-surface">
         <Container className="py-12">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <SectionHeading

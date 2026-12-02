@@ -192,6 +192,24 @@ configured.
 - Decide on the network's ownership and name, then update the wordmark text in
   `src/components/ui/Logo.tsx`, the footer, and the About page.
 
+## Visual design direction
+
+The site deliberately avoids the generic "AI-built" look (cream or beige
+backgrounds, italic serif headlines, widely tracked uppercase labels, clay or
+terracotta accents, everything boxed in rounded cards). Instead it follows the
+conventions of public-service directories:
+
+- One dominant color (navy `#123D59`) with teal for interactive elements and a
+  single bright blue focus ring. No warm tints anywhere.
+- Source Sans 3 throughout, sentence-case labels, strong size and weight
+  hierarchy rather than decorative type.
+- Boxes only for clickable items (organization cards, collaboration options).
+  Informational content uses rules, columns, and whitespace.
+- The directory search sits in the homepage hero, so the primary task is one
+  step away from the first screen.
+
+Tokens live in `src/styles/index.css`; change them there to re-theme the site.
+
 ## Accessibility notes
 
 - Semantic landmarks and heading hierarchy on every page; skip link to main content.

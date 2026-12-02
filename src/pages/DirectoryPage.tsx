@@ -63,7 +63,7 @@ export function DirectoryPage() {
           id={panelId}
           aria-label="Directory filters"
           className={cn(
-            'rounded-lg border border-line bg-white p-5 lg:sticky lg:top-20 lg:block lg:max-h-[calc(100dvh-6rem)] lg:overflow-y-auto lg:self-start',
+            'rounded-md border border-line bg-white p-5 lg:sticky lg:top-20 lg:block lg:max-h-[calc(100dvh-6rem)] lg:overflow-y-auto lg:self-start',
             mobileFiltersOpen ? 'block mb-6' : 'hidden',
           )}
         >

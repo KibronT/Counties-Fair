@@ -3,32 +3,35 @@
 @theme {
   --font-sans: 'Source Sans 3', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
 
-  /* Brand palette */
+  /*
+   * Palette: one dominant color (navy) with teal for interactive elements and a
+   * single bright focus accent. Deliberately cool; no cream, beige, or clay tints.
+   */
   --color-navy: #123d59;
-  --color-navy-dark: #0d2e44;
+  --color-navy-dark: #0b2a40;
+  --color-navy-deep: #071e30;
   --color-teal: #24708c;
   --color-teal-dark: #1b5a70;
+  --color-teal-bright: #3a9bbd;
   --color-pale: #e7f0f4;
   --color-pale-dark: #d3e2e9;
-  --color-gold: #d69b48;
-  --color-gold-dark: #8a5a14;
-  --color-gold-light: #fbf1e3;
-  --color-surface: #f8fafc;
+  --color-surface: #f3f6f9;
   --color-ink: #172b3a;
   --color-ink-muted: #4a5d6b;
   --color-line: #d5dee5;
-  --color-line-strong: #b7c5cf;
+  --color-line-strong: #b0bfca;
+  --color-focus: #2491ff;
 
-  --radius-sm: 4px;
-  --radius-md: 6px;
-  --radius-lg: 8px;
+  --radius-sm: 3px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
     color: var(--color-ink);
-    background-color: var(--color-surface);
+    background-color: #ffffff;
     -webkit-font-smoothing: antialiased;
     scroll-behavior: smooth;
   }
@@ -43,14 +46,14 @@
   h2,
   h3,
   h4 {
-    line-height: 1.2;
-    letter-spacing: -0.005em;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
     text-wrap: balance;
   }
 
   /* Highly visible, consistent focus indicator for every focusable element. */
   :focus-visible {
-    outline: 3px solid var(--color-gold);
+    outline: 3px solid var(--color-focus);
     outline-offset: 2px;
     border-radius: 2px;
   }
