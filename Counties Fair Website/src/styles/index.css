@@ -1,0 +1,88 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Source Sans 3', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+
+  /* Brand palette */
+  --color-navy: #123d59;
+  --color-navy-dark: #0d2e44;
+  --color-teal: #24708c;
+  --color-teal-dark: #1b5a70;
+  --color-pale: #e7f0f4;
+  --color-pale-dark: #d3e2e9;
+  --color-gold: #d69b48;
+  --color-gold-dark: #8a5a14;
+  --color-gold-light: #fbf1e3;
+  --color-surface: #f8fafc;
+  --color-ink: #172b3a;
+  --color-ink-muted: #4a5d6b;
+  --color-line: #d5dee5;
+  --color-line-strong: #b7c5cf;
+
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    background-color: var(--color-surface);
+    -webkit-font-smoothing: antialiased;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-height: 100dvh;
+    line-height: 1.5;
+    font-size: 1.0625rem;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    line-height: 1.2;
+    letter-spacing: -0.005em;
+    text-wrap: balance;
+  }
+
+  /* Highly visible, consistent focus indicator for every focusable element. */
+  :focus-visible {
+    outline: 3px solid var(--color-gold);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  ::selection {
+    background-color: var(--color-pale-dark);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  }
+}
+
+@utility skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -100px;
+  z-index: 100;
+  padding: 0.5rem 1rem;
+  background: var(--color-navy);
+  color: white;
+  font-weight: 600;
+  border-radius: var(--radius-md);
+  &:focus {
+    top: 1rem;
+  }
+}
