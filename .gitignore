@@ -29,3 +29,11 @@ dist-ssr
 data-import/output/
 data-import/*.csv
 !data-import/participants.template.csv
+
+# Source roster workbooks and generated public roster data. Contain or derive from
+# participant information; keep out of version control until publication is approved.
+*.xlsm
+*.xlsx
+*.xls
+data-import/source/
+src/data/imported/organizations.json

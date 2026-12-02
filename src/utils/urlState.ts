@@ -1,11 +1,11 @@
 import { DEFAULT_FILTERS } from '../types/filters.ts'
 import type { ActivityFilter, CollaborationIntent, DirectoryFilters, SortOrder } from '../types/filters.ts'
-import { isCountyId, isPopulationId, isSupportAreaId } from '../data/taxonomies.ts'
+import { isCountyFilter, isPopulationFilter, isSupportAreaId } from '../data/taxonomies.ts'
 
 /**
  * Directory filters live in the URL query string so any search can be
  * bookmarked or shared. Example:
- *   /directory?activity=providing&county=montgomery&area=digital-literacy,computer-training
+ *   /directory?activity=providing&county=montgomery&pop=older-adults,youth
  */
 export const PARAM_KEYS = {
   query: 'q',
@@ -17,16 +17,9 @@ export const PARAM_KEYS = {
   intent: 'intent',
 } as const
 
-const ACTIVITIES: ActivityFilter[] = ['all', 'seeking', 'providing', 'both']
+const ACTIVITIES: ActivityFilter[] = ['all', 'seeking', 'providing', 'both', 'neither']
 const SORTS: SortOrder[] = ['name-asc', 'name-desc']
-const INTENTS: CollaborationIntent[] = [
-  'need-training',
-  'provide-training',
-  'curriculum',
-  'need-devices',
-  'provide-devices',
-  'reach-community',
-]
+const INTENTS: CollaborationIntent[] = ['find-providers', 'find-seekers', 'my-county', 'community', 'both']
 
 function splitList(value: string | null): string[] {
   if (!value) return []
@@ -42,8 +35,8 @@ export function parseFilters(params: URLSearchParams): DirectoryFilters {
   return {
     query: params.get(PARAM_KEYS.query) ?? '',
     activity: ACTIVITIES.includes(activity as ActivityFilter) ? (activity as ActivityFilter) : 'all',
-    county: county && isCountyId(county) ? county : 'all',
-    populations: splitList(params.get(PARAM_KEYS.populations)).filter(isPopulationId),
+    county: county && isCountyFilter(county) ? county : 'all',
+    populations: splitList(params.get(PARAM_KEYS.populations)).filter(isPopulationFilter),
     supportAreas: splitList(params.get(PARAM_KEYS.supportAreas)).filter(isSupportAreaId),
     sort: SORTS.includes(sort as SortOrder) ? (sort as SortOrder) : DEFAULT_FILTERS.sort,
     intent: INTENTS.includes(intent as CollaborationIntent) ? (intent as CollaborationIntent) : null,

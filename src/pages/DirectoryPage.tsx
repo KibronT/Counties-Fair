@@ -10,7 +10,7 @@ import { IntentBanner } from '../components/directory/IntentBanner.tsx'
 import { OrganizationGrid } from '../components/directory/OrganizationGrid.tsx'
 import { ResultsHeader } from '../components/directory/ResultsHeader.tsx'
 import { SearchField } from '../components/directory/SearchField.tsx'
-import { organizations } from '../data/organizations.ts'
+import { isAwaitingImport, isDemoMode, organizations } from '../data/organizations.ts'
 import { useDirectoryFilters } from '../hooks/useDirectoryFilters.ts'
 import { usePageTitle } from '../hooks/usePageTitle.ts'
 import { applyFilters, countActiveFilters } from '../utils/filtering.ts'
@@ -30,7 +30,11 @@ export function DirectoryPage() {
       <SectionHeading
         as="h1"
         title="Organization Directory"
-        description="Explore organizations working to expand digital access, education, and opportunity across Maryland."
+        description={
+          isDemoMode
+            ? 'Explore organizations working to expand digital access, education, and opportunity across Maryland.'
+            : "Organizations that took part in the Capital Counties Digital Resource Fair across Montgomery, Prince George's, and Frederick counties. Listings reflect what each organization reported at the event and are awaiting verification."
+        }
       />
 
       <div className="mt-6 max-w-3xl">
@@ -103,10 +107,15 @@ export function DirectoryPage() {
           <div className="mt-5">
             {results.length > 0 ? (
               <OrganizationGrid organizations={results} headingLevel="h3" />
+            ) : isAwaitingImport ? (
+              <EmptyState
+                title="No organizations have been imported yet"
+                description="The directory is in real-data mode but the participant roster has not been imported. Run the importer described in the project README, or switch to demo mode."
+              />
             ) : (
               <EmptyState
                 title="No organizations match these filters"
-                description="Try removing a filter, choosing a broader location, or searching with a different word. Organizations are matched on names, descriptions, services, needs, counties, and communities served."
+                description="Try removing a filter, choosing a broader location, or searching with a different word. Organizations are matched on names, locations, populations served, and any verified descriptions or services."
                 action={<Button onClick={clear}>Clear all filters</Button>}
               />
             )}

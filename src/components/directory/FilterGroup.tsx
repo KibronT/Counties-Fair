@@ -7,14 +7,17 @@ interface RadioGroupProps<T extends string> {
   options: TaxonomyOption<T>[]
   value: T
   onChange: (value: T) => void
+  /** Optional explanation shown under the legend. */
+  hint?: string
 }
 
 /** Single-choice filter rendered as native radio buttons for full keyboard support. */
-export function RadioFilterGroup<T extends string>({ legend, name, options, value, onChange }: RadioGroupProps<T>) {
+export function RadioFilterGroup<T extends string>({ legend, name, options, value, onChange, hint }: RadioGroupProps<T>) {
   const id = useId()
   return (
     <fieldset className="min-w-0">
       <legend className="mb-2 text-sm font-semibold text-navy">{legend}</legend>
+      {hint && <p className="mb-2 text-sm leading-5 text-ink-muted">{hint}</p>}
       <ul className="space-y-1.5">
         {options.map((opt) => {
           const inputId = `${id}-${opt.id}`

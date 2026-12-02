@@ -1,140 +1,170 @@
-import { ArrowRight, BookOpen, GraduationCap, Laptop, Megaphone, Users, Wrench } from 'lucide-react'
+import { ArrowRight, BookOpen, GraduationCap, HandHelping, Handshake, Laptop, MapPin, Megaphone, Users } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import { useId, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Container } from '../components/layout/Container.tsx'
 import { SectionHeading } from '../components/ui/SectionHeading.tsx'
-import { POPULATIONS } from '../data/taxonomies.ts'
-import type { PopulationId } from '../types/organization.ts'
+import { COUNTIES, POPULATIONS } from '../data/taxonomies.ts'
+import { hasSupportAreaData } from '../data/organizations.ts'
 import { usePageTitle } from '../hooks/usePageTitle.ts'
 import { directoryPath } from '../utils/urlState.ts'
 import { cn } from '../utils/cn.ts'
 
-interface Option {
+type Picker = 'county' | 'population'
+
+interface Pathway {
   id: string
   icon: LucideIcon
   title: string
   body: string
   to?: string
-  demo?: boolean
+  picker?: Picker
 }
 
-const OPTIONS: Option[] = [
+/** Primary pathways use only information the roster records: status, location, population. */
+const PATHWAYS: Pathway[] = [
   {
-    id: 'need-training',
-    icon: GraduationCap,
-    title: 'I need training or instructors',
-    body: 'Find organizations that provide digital literacy or computer training.',
-    to: directoryPath({ activity: 'providing', supportAreas: ['digital-literacy', 'computer-training'], intent: 'need-training' }),
+    id: 'find-providers',
+    icon: HandHelping,
+    title: 'Find organizations providing assistance',
+    body: 'Organizations that indicated at the fair they can provide assistance.',
+    to: directoryPath({ activity: 'providing', intent: 'find-providers' }),
   },
   {
-    id: 'provide-training',
+    id: 'find-seekers',
+    icon: Handshake,
+    title: 'Find organizations seeking assistance',
+    body: 'Organizations that indicated at the fair they are looking for assistance.',
+    to: directoryPath({ activity: 'seeking', intent: 'find-seekers' }),
+  },
+  {
+    id: 'my-county',
+    icon: MapPin,
+    title: 'Connect with organizations in my county',
+    body: 'Choose a location to see every organization that marked it.',
+    picker: 'county',
+  },
+  {
+    id: 'community',
     icon: Users,
-    title: 'I can provide training',
-    body: 'Find organizations looking for digital literacy or computer training.',
-    to: directoryPath({ activity: 'seeking', supportAreas: ['digital-literacy', 'computer-training'], intent: 'provide-training' }),
-  },
-  {
-    id: 'curriculum',
-    icon: BookOpen,
-    title: 'I want to develop or share a curriculum',
-    body: 'Find organizations offering curricula or seeking to develop one.',
-    to: directoryPath({ supportAreas: ['curriculum-development'], intent: 'curriculum' }),
-    demo: true,
-  },
-  {
-    id: 'need-devices',
-    icon: Laptop,
-    title: 'I need devices or technical support',
-    body: 'Find organizations that provide devices or technology support.',
-    to: directoryPath({ activity: 'providing', supportAreas: ['device-assistance', 'technology-support'], intent: 'need-devices' }),
-  },
-  {
-    id: 'provide-devices',
-    icon: Wrench,
-    title: 'I can provide devices or technical support',
-    body: 'Find organizations seeking devices or technology support.',
-    to: directoryPath({ activity: 'seeking', supportAreas: ['device-assistance', 'technology-support'], intent: 'provide-devices' }),
-  },
-  {
-    id: 'reach-community',
-    icon: Megaphone,
-    title: 'I want to reach or support a particular community',
+    title: 'Find organizations serving a particular population',
     body: 'Choose a community to see every organization serving it.',
+    picker: 'population',
+  },
+  {
+    id: 'both',
+    icon: ArrowRight,
+    title: 'Explore organizations both seeking and providing assistance',
+    body: 'Organizations open to reciprocal partnerships.',
+    to: directoryPath({ activity: 'both', intent: 'both' }),
   },
 ]
 
-const SCENARIOS = [
+/**
+ * Broader scenarios. The roster does not say which organizations offer curricula,
+ * devices or training, so until verified services exist these link to the general
+ * providing/seeking views rather than claiming a specific capability.
+ */
+const SCENARIOS: Array<{ icon: LucideIcon; title: string; body: string; links: Array<{ label: string; to: string }> }> = [
   {
-    title: 'Curriculum Partnership',
-    body: 'A community organization needs educational content. A training provider has expertise and instructors.',
-    links: [
-      { label: 'Organizations offering curricula', to: directoryPath({ activity: 'providing', supportAreas: ['curriculum-development', 'ai-education'] }) },
-      { label: 'Organizations seeking curricula', to: directoryPath({ activity: 'seeking', supportAreas: ['curriculum-development'] }) },
-    ],
+    icon: BookOpen,
+    title: 'Curriculum development',
+    body: 'A community organization needs educational content; a training provider has expertise and instructors.',
+    links: hasSupportAreaData
+      ? [
+          { label: 'Organizations offering curricula', to: directoryPath({ activity: 'providing', supportAreas: ['curriculum-development'] }) },
+          { label: 'Organizations seeking curricula', to: directoryPath({ activity: 'seeking', supportAreas: ['curriculum-development'] }) },
+        ]
+      : [
+          { label: 'Organizations providing assistance', to: directoryPath({ activity: 'providing' }) },
+          { label: 'Organizations seeking assistance', to: directoryPath({ activity: 'seeking' }) },
+        ],
   },
   {
-    title: 'Workshop Partnership',
-    body: 'One organization provides a venue and participants. Another supplies educators.',
-    links: [
-      { label: 'Organizations seeking instructors', to: directoryPath({ activity: 'seeking', supportAreas: ['computer-training', 'digital-literacy'] }) },
-      { label: 'Training providers', to: directoryPath({ activity: 'providing', supportAreas: ['computer-training', 'digital-literacy'] }) },
-    ],
+    icon: GraduationCap,
+    title: 'Community workshops and digital literacy education',
+    body: 'One organization provides a venue and participants; another supplies educators.',
+    links: hasSupportAreaData
+      ? [
+          { label: 'Training providers', to: directoryPath({ activity: 'providing', supportAreas: ['computer-training', 'digital-literacy'] }) },
+          { label: 'Organizations seeking instructors', to: directoryPath({ activity: 'seeking', supportAreas: ['computer-training', 'digital-literacy'] }) },
+        ]
+      : [
+          { label: 'Providers serving older adults', to: directoryPath({ activity: 'providing', populations: ['older-adults'] }) },
+          { label: 'Providers serving English-language learners', to: directoryPath({ activity: 'providing', populations: ['english-learners'] }) },
+        ],
   },
   {
-    title: 'Technology Access Partnership',
-    body: 'One organization helps residents access devices. Another offers training on using them.',
-    links: [
-      { label: 'Device providers', to: directoryPath({ activity: 'providing', supportAreas: ['device-assistance'] }) },
-      { label: 'Digital literacy providers', to: directoryPath({ activity: 'providing', supportAreas: ['digital-literacy'] }) },
-    ],
+    icon: Laptop,
+    title: 'Technology access',
+    body: 'One organization helps residents access devices or connectivity; another offers training on using them.',
+    links: hasSupportAreaData
+      ? [
+          { label: 'Device providers', to: directoryPath({ activity: 'providing', supportAreas: ['device-assistance'] }) },
+          { label: 'Digital literacy providers', to: directoryPath({ activity: 'providing', supportAreas: ['digital-literacy'] }) },
+        ]
+      : [
+          { label: 'Providers serving low-income residents', to: directoryPath({ activity: 'providing', populations: ['low-income'] }) },
+          { label: 'Organizations seeking assistance that serve low-income residents', to: directoryPath({ activity: 'seeking', populations: ['low-income'] }) },
+        ],
   },
   {
-    title: 'Community Outreach Partnership',
-    body: 'A service provider wants to reach underserved communities. A trusted community organization can potentially help with outreach.',
-    links: [
-      { label: 'Organizations providing outreach', to: directoryPath({ activity: 'providing', supportAreas: ['community-outreach'] }) },
-      { label: 'Organizations seeking outreach partners', to: directoryPath({ activity: 'seeking', supportAreas: ['community-outreach'] }) },
-    ],
+    icon: Megaphone,
+    title: 'Community outreach',
+    body: 'A service provider wants to reach underserved communities; a trusted community organization can help with outreach.',
+    links: hasSupportAreaData
+      ? [
+          { label: 'Organizations providing outreach', to: directoryPath({ activity: 'providing', supportAreas: ['community-outreach'] }) },
+          { label: 'Organizations seeking outreach partners', to: directoryPath({ activity: 'seeking', supportAreas: ['community-outreach'] }) },
+        ]
+      : [
+          { label: 'Organizations serving rural communities', to: directoryPath({ populations: ['rural'] }) },
+          { label: 'Organizations serving veterans', to: directoryPath({ populations: ['veterans'] }) },
+        ],
   },
 ]
 
 export function CollaboratePage() {
   usePageTitle('Find Collaboration Opportunities')
-  const [communityOpen, setCommunityOpen] = useState(false)
-  const communityId = useId()
+  const [openPicker, setOpenPicker] = useState<Picker | null>(null)
+  const pickerId = useId()
+
+  const pickerOptions =
+    openPicker === 'county'
+      ? COUNTIES.map((c) => ({ label: c.label, to: directoryPath({ county: c.id, intent: 'my-county' }) }))
+      : POPULATIONS.map((p) => ({ label: p.label, to: directoryPath({ populations: [p.id], intent: 'community' }) }))
 
   return (
     <Container className="py-8 lg:py-10">
       <SectionHeading
         as="h1"
         title="Find Collaboration Opportunities"
-        description="At the fair, participants were grouped by whether they needed or provided resources, then talked through ways to work together. This page recreates that exercise: choose what you are looking for and we will open the directory with matching filters."
+        description="At the fair, participants were grouped by whether they needed or provided resources, then talked through ways to work together. This page continues that exercise: choose what you are looking for and the directory opens with matching filters."
       />
 
       <section className="mt-10" aria-labelledby="kind-heading">
         <h2 id="kind-heading" className="text-2xl font-bold text-navy">
-          What kind of collaboration are you looking for?
+          What are you looking for?
         </h2>
+        <p className="mt-2 max-w-3xl text-ink-muted">
+          These pathways use the information organizations gave at the fair: whether they are seeking or providing
+          assistance, where they work, and whom they serve.
+        </p>
         <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {OPTIONS.map(({ id, icon: Icon, title, body, to, demo }) => {
+          {PATHWAYS.map(({ id, icon: Icon, title, body, to, picker }) => {
             const inner = (
               <>
                 <Icon size={24} className="shrink-0 text-teal-dark" aria-hidden="true" />
                 <span className="flex-1">
                   <span className="block text-lg font-bold leading-snug text-navy">{title}</span>
                   <span className="mt-1 block text-sm text-ink-muted">{body}</span>
-                  {demo && (
-                    <span className="mt-2 inline-block rounded-sm border border-dashed border-line-strong bg-white px-1.5 py-0.5 text-xs font-semibold text-ink-muted">
-                      Demo scenario
-                    </span>
-                  )}
                 </span>
                 <ArrowRight size={18} className="mt-1 shrink-0 text-teal-dark" aria-hidden="true" />
               </>
             )
             const classes =
               'flex h-full w-full items-start gap-3 rounded-md border bg-white p-5 text-left transition-colors hover:border-navy'
+            const isOpen = picker !== undefined && openPicker === picker
             return (
               <li key={id} className="min-w-0">
                 {to ? (
@@ -144,10 +174,10 @@ export function CollaboratePage() {
                 ) : (
                   <button
                     type="button"
-                    className={cn(classes, communityOpen ? 'border-teal' : 'border-line')}
-                    aria-expanded={communityOpen}
-                    aria-controls={communityId}
-                    onClick={() => setCommunityOpen((v) => !v)}
+                    className={cn(classes, isOpen ? 'border-teal' : 'border-line')}
+                    aria-expanded={isOpen}
+                    aria-controls={pickerId}
+                    onClick={() => setOpenPicker((current) => (current === picker ? null : picker ?? null))}
                   >
                     {inner}
                   </button>
@@ -157,16 +187,18 @@ export function CollaboratePage() {
           })}
         </ul>
 
-        <div id={communityId} className={cn('mt-4 rounded-md border border-teal/40 bg-pale p-5', communityOpen ? 'block' : 'hidden')}>
-          <h3 className="text-base font-bold text-navy">Which community do you want to reach or support?</h3>
+        <div id={pickerId} className={cn('mt-4 rounded-md border border-teal/40 bg-pale p-5', openPicker ? 'block' : 'hidden')}>
+          <h3 className="text-base font-bold text-navy">
+            {openPicker === 'county' ? 'Which location?' : 'Which community do you want to reach or support?'}
+          </h3>
           <ul className="mt-3 flex flex-wrap gap-2">
-            {POPULATIONS.map((p) => (
-              <li key={p.id}>
+            {pickerOptions.map((opt) => (
+              <li key={opt.to}>
                 <Link
-                  to={directoryPath({ populations: [p.id as PopulationId], intent: 'reach-community' })}
+                  to={opt.to}
                   className="inline-flex items-center gap-1.5 rounded-md border border-line-strong bg-white px-3 py-2 text-sm font-semibold text-navy hover:border-teal hover:bg-surface"
                 >
-                  {p.label}
+                  {opt.label}
                   <ArrowRight size={14} aria-hidden="true" />
                 </Link>
               </li>
@@ -177,16 +209,23 @@ export function CollaboratePage() {
 
       <section className="mt-14" aria-labelledby="scenarios-heading">
         <SectionHeading
-          title="Example partnership scenarios"
-          description="These are illustrative patterns for how organizations with complementary strengths might work together. They are examples, not records of signed or active partnerships."
+          title="Possible partnership opportunities"
+          description={
+            hasSupportAreaData
+              ? 'Patterns for how organizations with complementary strengths might work together. They are possibilities, not records of active partnerships.'
+              : 'Patterns for how organizations with complementary strengths might work together. The event roster does not record which organizations offer curricula, devices, or training, so these links open general views of the directory; confirm specific capabilities with each organization directly.'
+          }
         />
         <div className="mt-6 grid gap-4 md:grid-cols-2">
-          {SCENARIOS.map((s) => (
-            <article key={s.title} className="border-t-2 border-navy pt-4">
-              <h3 className="text-lg font-bold text-navy">{s.title}</h3>
-              <p className="mt-2 text-ink">{s.body}</p>
+          {SCENARIOS.map(({ icon: Icon, title, body, links }) => (
+            <article key={title} className="border-t-2 border-navy pt-4">
+              <h3 className="flex items-center gap-2 text-lg font-bold text-navy">
+                <Icon size={20} className="text-teal-dark" aria-hidden="true" />
+                {title}
+              </h3>
+              <p className="mt-2 text-ink">{body}</p>
               <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm">
-                {s.links.map((l) => (
+                {links.map((l) => (
                   <li key={l.to}>
                     <Link to={l.to} className="inline-flex items-center gap-1 font-semibold text-teal-dark hover:underline">
                       {l.label}
@@ -202,12 +241,12 @@ export function CollaboratePage() {
 
       <section className="mt-14 border-t border-line pt-8" aria-labelledby="next-heading">
         <h2 id="next-heading" className="text-xl font-bold text-navy">
-          A guided way to discover partners, not a social network
+          A guided way to discover potential partners
         </h2>
         <p className="mt-2 max-w-3xl text-ink">
-          The network does not score or rank compatibility. It helps you find organizations whose stated needs and
-          offerings complement yours, then connect through the contact information each organization has approved for
-          public display.
+          The network does not score compatibility or establish partnerships. It helps you find organizations whose
+          reported status, location, and communities may complement yours, so you can reach out through the contact
+          information each organization has approved for public display.
         </p>
       </section>
     </Container>

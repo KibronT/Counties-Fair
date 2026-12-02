@@ -1,5 +1,5 @@
 import { X } from 'lucide-react'
-import { ACTIVITY_OPTIONS, countyLabel, populationLabel, supportAreaLabel } from '../../data/taxonomies.ts'
+import { ACTIVITY_OPTIONS, countyFilterLabel, populationFilterLabel, supportAreaLabel } from '../../data/taxonomies.ts'
 import type { DirectoryFilters } from '../../types/filters.ts'
 
 interface ActiveFilterChipsProps {
@@ -25,12 +25,12 @@ export function ActiveFilterChips({ filters, onChange }: ActiveFilterChipsProps)
     chips.push({ key: 'activity', label, remove: () => onChange({ activity: 'all' }) })
   }
   if (filters.county !== 'all') {
-    chips.push({ key: 'county', label: countyLabel(filters.county), remove: () => onChange({ county: 'all' }) })
+    chips.push({ key: 'county', label: countyFilterLabel(filters.county), remove: () => onChange({ county: 'all' }) })
   }
   filters.populations.forEach((p) =>
     chips.push({
       key: `pop-${p}`,
-      label: populationLabel(p),
+      label: populationFilterLabel(p),
       remove: () => onChange({ populations: filters.populations.filter((x) => x !== p) }),
     }),
   )

@@ -12,7 +12,7 @@ export function SearchField({
   value,
   onChange,
   label = 'Search organizations',
-  placeholder = 'Search by name, service, need, county, or community served',
+  placeholder = 'Search by organization name, county, or population served',
 }: SearchFieldProps) {
   const id = useId()
   const hintId = `${id}-hint`

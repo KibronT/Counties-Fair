@@ -8,14 +8,14 @@ import type { Organization } from '../types/organization.ts'
  * each page, filter, and collaboration scenario can be demonstrated before the
  * verified participant data is available.
  *
- * To remove the sample data from the site, set `includeIllustrativeData` to
- * false in `src/data/config.ts`.
+ * Sample data is shown only in "demo" data mode (see `src/data/config.ts`).
+ * It is never mixed with imported roster records.
  */
 
 const SAMPLE_SOURCE = 'Illustrative sample data (fictional organization)'
 
-function sample(record: Omit<Organization, 'recordStatus' | 'source' | 'lastVerifiedAt'>): Organization {
-  return { ...record, recordStatus: 'illustrative-demo', source: SAMPLE_SOURCE, lastVerifiedAt: null }
+function sample(record: Omit<Organization, 'recordStatus' | 'source' | 'lastVerifiedAt' | 'aliases' | 'representativeCount'>): Organization {
+  return { ...record, aliases: [], representativeCount: null, recordStatus: 'illustrative-demo', source: SAMPLE_SOURCE, lastVerifiedAt: null }
 }
 
 export const sampleOrganizations: Organization[] = [

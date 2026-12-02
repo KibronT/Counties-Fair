@@ -1,31 +1,26 @@
 import { Compass, X } from 'lucide-react'
 import type { CollaborationIntent } from '../../types/filters.ts'
 
-const MESSAGES: Record<CollaborationIntent, { title: string; body: string; demo?: boolean }> = {
-  'need-training': {
-    title: 'Showing organizations that provide training or instructors',
-    body: 'Filtered to providers of digital literacy or computer training. Add a location or community to narrow further.',
+const MESSAGES: Record<CollaborationIntent, { title: string; body: string }> = {
+  'find-providers': {
+    title: 'Showing organizations that indicated they can provide assistance',
+    body: 'Based on what representatives reported at the fair. Specific services have not yet been confirmed, so add a location or population to narrow the list, then contact organizations directly.',
   },
-  'provide-training': {
-    title: 'Showing organizations looking for training',
-    body: 'Filtered to organizations seeking digital literacy or computer training. These may be venues, partners, or audiences for your programs.',
+  'find-seekers': {
+    title: 'Showing organizations that indicated they are seeking assistance',
+    body: 'Based on what representatives reported at the fair. Specific needs have not yet been confirmed.',
   },
-  curriculum: {
-    title: 'Showing organizations involved in curriculum development',
-    body: 'Includes organizations offering curricula and organizations seeking to develop or adapt one.',
-    demo: true,
+  'my-county': {
+    title: 'Showing organizations in the location you selected',
+    body: 'Organizations that marked “Throughout Maryland” are listed under that option. Change the location filter to compare areas.',
   },
-  'need-devices': {
-    title: 'Showing organizations that provide devices or technical support',
-    body: 'Filtered to providers of device assistance or technology support.',
+  community: {
+    title: 'Showing organizations serving the population you selected',
+    body: 'Change the population filter to compare communities, or add an assistance status.',
   },
-  'provide-devices': {
-    title: 'Showing organizations that need devices or technical support',
-    body: 'Filtered to organizations seeking device assistance or technology support.',
-  },
-  'reach-community': {
-    title: 'Showing organizations serving the community you selected',
-    body: 'Change the population filter to compare communities, or add a support area.',
+  both: {
+    title: 'Showing organizations that both seek and provide assistance',
+    body: 'These organizations may be the most natural partners for reciprocal collaboration.',
   },
 }
 
@@ -43,12 +38,6 @@ export function IntentBanner({ intent, onDismiss }: IntentBannerProps) {
       <div className="flex-1 text-sm">
         <p className="font-semibold">{msg.title}</p>
         <p className="mt-0.5">{msg.body}</p>
-        {msg.demo && (
-          <p className="mt-1 font-semibold">
-            Demo scenario: curriculum development is an illustrative category in this prototype. The organizations
-            shown are sample records, not confirmed event participants.
-          </p>
-        )}
       </div>
       <button type="button" onClick={onDismiss} className="rounded-sm p-1 text-navy hover:bg-pale-dark" aria-label="Dismiss this note">
         <X size={16} aria-hidden="true" />

@@ -1,21 +1,21 @@
-# Participant data import
+# Participant roster import
 
-Place the cleaned export of the event registration sheet in this folder as
-`participants.csv` (git-ignored), matching the columns in
-`participants.template.csv`, then run from the project root:
+Short version; the project README has the full guide.
 
-```bash
-npm run import:participants -- data-import/participants.csv
-```
+1. Copy the roster workbook (`.xlsm`/`.xlsx`, worksheet "Participants", 22
+   columns) into `source/`. That folder is git-ignored.
+2. From the project root run `npm run import:participants`.
+3. Read `output/import-report.md` (private). Decide pending merges and
+   unresolved rows in `overrides.json`, then re-run.
 
-Outputs:
+Files in this folder:
 
-- `src/data/imported/organizations.json` — public-safe records used by the site
-  (participant emails and phone numbers are omitted).
-- `output/organizations.full.json` — the same records with contact details, for
-  internal review only. This folder is git-ignored; do not commit or publish it.
-- `output/import-report.txt` — warnings about rows that need manual review.
-
-After importing, review each record, correct categories, and set
-`recordStatus` to `"verified"` and `contactPubliclyApproved` to `true` only
-when the organization has confirmed its listing and contact details.
+- `source/` — the workbook(s). Never committed.
+- `output/` — `participants.private.json`, `organizations.private.json`,
+  `import-report.md`. Contain personal contact details. Never committed.
+- `overrides.json` — approved corrections, merges, verified descriptions and
+  services, contact publication approvals, record statuses. Committed; must not
+  contain personal contact details.
+- `expected-source-stats.json` — validation benchmarks for the current workbook.
+  Update when the roster changes.
+- `participants.template.csv` — the expected column headings, for CSV exports.

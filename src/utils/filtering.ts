@@ -10,7 +10,11 @@ function normalize(text: string): string {
     .toLowerCase()
 }
 
-/** Build the searchable text for an organization once; cached per record. */
+/**
+ * Build the searchable text for an organization once; cached per record.
+ * Only public fields are included: names, approved aliases, geography,
+ * populations, and verified descriptions/services. Never contact details.
+ */
 const searchTextCache = new WeakMap<Organization, string>()
 
 export function searchableText(org: Organization): string {
@@ -18,6 +22,7 @@ export function searchableText(org: Organization): string {
   if (cached) return cached
   const parts = [
     org.name,
+    ...org.aliases,
     org.description ?? '',
     org.providingDetail ?? '',
     org.seekingDetail ?? '',
@@ -41,26 +46,41 @@ export function matchesQuery(org: Organization, query: string): boolean {
   return terms.every((term) => haystack.includes(term))
 }
 
+/**
+ * Activity filter. "seeking" and "providing" include organizations that do
+ * both; "neither" means both answers were recorded as No. Organizations with
+ * no recorded answer (null) appear only under "All organizations".
+ */
 export function matchesActivity(org: Organization, activity: DirectoryFilters['activity']): boolean {
   switch (activity) {
     case 'seeking':
-      return org.seekingAssistance
+      return org.seekingAssistance === true
     case 'providing':
-      return org.providingAssistance
+      return org.providingAssistance === true
     case 'both':
-      return org.seekingAssistance && org.providingAssistance
+      return org.seekingAssistance === true && org.providingAssistance === true
+    case 'neither':
+      return org.seekingAssistance === false && org.providingAssistance === false
     default:
       return true
   }
 }
 
+/**
+ * Location filter. A county matches only organizations that marked that
+ * county; "Throughout Maryland" is its own category and is not folded into
+ * county searches, preserving the roster's original selections.
+ */
 export function matchesCounty(org: Organization, county: DirectoryFilters['county']): boolean {
-  return county === 'all' || org.counties.includes(county)
+  if (county === 'all') return true
+  if (county === 'unspecified') return org.counties.length === 0
+  return org.counties.includes(county)
 }
 
 /** Within a group the selected values are OR'ed: any match passes. */
 export function matchesPopulations(org: Organization, populations: DirectoryFilters['populations']): boolean {
-  return populations.length === 0 || populations.some((p) => org.populationsServed.includes(p))
+  if (populations.length === 0) return true
+  return populations.some((p) => (p === 'unspecified' ? org.populationsServed.length === 0 : org.populationsServed.includes(p)))
 }
 
 /**

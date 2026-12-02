@@ -2,6 +2,7 @@ import { ArrowRight, MapPin } from 'lucide-react'
 import { Link, useLocation } from 'react-router-dom'
 import type { Organization } from '../../types/organization.ts'
 import { countyLabel, populationLabel, supportAreaLabel } from '../../data/taxonomies.ts'
+import { fallbackDescription } from '../../utils/format.ts'
 import { StatusBadges } from '../ui/StatusBadge.tsx'
 import { TagList } from '../ui/Tag.tsx'
 import { RecordStatusTag } from '../ui/RecordStatusNotice.tsx'
@@ -22,7 +23,7 @@ export function OrganizationCard({ organization: org, headingLevel = 'h3' }: Org
   const Heading = headingLevel
   const location = useLocation()
   const profilePath = `/directory/${org.slug}`
-  const locationText = org.counties.length > 0 ? org.counties.map(countyLabel).join(' · ') : 'Location not recorded'
+  const locationText = org.counties.length > 0 ? org.counties.map(countyLabel).join(' · ') : 'Location not specified'
 
   return (
     <article className="flex h-full flex-col rounded-md border border-line bg-white p-5 transition-colors hover:border-navy">
@@ -52,29 +53,33 @@ export function OrganizationCard({ organization: org, headingLevel = 'h3' }: Org
       {org.description ? (
         <p className="mt-3 line-clamp-3 text-base leading-6 text-ink">{org.description}</p>
       ) : (
-        <p className="mt-3 text-base italic text-ink-muted">Description not yet provided.</p>
+        <p className="mt-3 text-base leading-6 text-ink-muted">{fallbackDescription(org)}</p>
       )}
 
-      <dl className="mt-4 space-y-2 text-sm">
-        {org.offeredServices.length > 0 && (
-          <div className="flex gap-2">
-            <dt className="shrink-0 font-semibold text-navy">Provides:</dt>
-            <dd className="text-ink">{joinLabels(org.offeredServices.map(supportAreaLabel))}</dd>
-          </div>
-        )}
-        {org.requestedServices.length > 0 && (
-          <div className="flex gap-2">
-            <dt className="shrink-0 font-semibold text-navy">Seeking:</dt>
-            <dd className="text-ink">{joinLabels(org.requestedServices.map(supportAreaLabel))}</dd>
-          </div>
-        )}
-      </dl>
-
-      {org.populationsServed.length > 0 && (
-        <div className="mt-4">
-          <TagList items={org.populationsServed.map(populationLabel)} max={3} label={`Communities served by ${org.name}`} />
-        </div>
+      {(org.offeredServices.length > 0 || org.requestedServices.length > 0) && (
+        <dl className="mt-4 space-y-2 text-sm">
+          {org.offeredServices.length > 0 && (
+            <div className="flex gap-2">
+              <dt className="shrink-0 font-semibold text-navy">Provides:</dt>
+              <dd className="text-ink">{joinLabels(org.offeredServices.map(supportAreaLabel))}</dd>
+            </div>
+          )}
+          {org.requestedServices.length > 0 && (
+            <div className="flex gap-2">
+              <dt className="shrink-0 font-semibold text-navy">Seeking:</dt>
+              <dd className="text-ink">{joinLabels(org.requestedServices.map(supportAreaLabel))}</dd>
+            </div>
+          )}
+        </dl>
       )}
+
+      <div className="mt-4">
+        {org.populationsServed.length > 0 ? (
+          <TagList items={org.populationsServed.map(populationLabel)} max={3} label={`Populations served by ${org.name}`} />
+        ) : (
+          <p className="text-sm text-ink-muted">Populations served not specified</p>
+        )}
+      </div>
 
       <div className="mt-auto pt-5">
         <Link

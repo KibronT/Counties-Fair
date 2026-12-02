@@ -1,5 +1,5 @@
 import type { CountyId, PopulationId, RecordStatus, SupportAreaId } from '../types/organization.ts'
-import type { ActivityFilter, SortOrder } from '../types/filters.ts'
+import type { ActivityFilter, CountyFilter, PopulationFilter, SortOrder } from '../types/filters.ts'
 
 export interface TaxonomyOption<T extends string> {
   id: T
@@ -8,14 +8,29 @@ export interface TaxonomyOption<T extends string> {
   hint?: string
 }
 
+/** Geographic categories exactly as they appear on the event roster. */
 export const COUNTIES: TaxonomyOption<CountyId>[] = [
   { id: 'montgomery', label: 'Montgomery County' },
   { id: 'prince-georges', label: "Prince George's County" },
   { id: 'frederick', label: 'Frederick County' },
   { id: 'statewide', label: 'Throughout Maryland' },
-  { id: 'other', label: 'Other MD/DC/VA' },
+  { id: 'other', label: 'Other counties / DC / VA' },
 ]
 
+export const UNSPECIFIED_COUNTY: TaxonomyOption<'unspecified'> = {
+  id: 'unspecified',
+  label: 'Location not specified',
+  hint: 'No geographic category was marked on the roster',
+}
+
+/** Location filter choices: all, each roster category, then "not specified". */
+export const COUNTY_FILTER_OPTIONS: TaxonomyOption<CountyFilter>[] = [
+  { id: 'all', label: 'All locations' },
+  ...COUNTIES,
+  UNSPECIFIED_COUNTY,
+]
+
+/** Population categories exactly as they appear on the event roster. */
 export const POPULATIONS: TaxonomyOption<PopulationId>[] = [
   { id: 'low-income', label: 'Low-income residents' },
   { id: 'disabilities', label: 'People with disabilities' },
@@ -27,10 +42,17 @@ export const POPULATIONS: TaxonomyOption<PopulationId>[] = [
   { id: 'rural', label: 'Rural communities' },
 ]
 
+export const UNSPECIFIED_POPULATION: TaxonomyOption<'unspecified'> = {
+  id: 'unspecified',
+  label: 'Population not specified',
+}
+
+export const POPULATION_FILTER_OPTIONS: TaxonomyOption<PopulationFilter>[] = [...POPULATIONS, UNSPECIFIED_POPULATION]
+
 /**
- * Support-area categories. The current list is a working taxonomy for the
- * prototype. Categories should be re-confirmed against the verified
- * participant data before launch; see README "Replacing the sample data".
+ * Support-area categories. The event roster does not record these; they apply
+ * only to organizations whose services have been verified and entered through
+ * the overrides file. The filter is hidden until such data exists.
  */
 export const SUPPORT_AREAS: TaxonomyOption<SupportAreaId>[] = [
   { id: 'digital-literacy', label: 'Digital literacy' },
@@ -49,6 +71,7 @@ export const ACTIVITY_OPTIONS: TaxonomyOption<ActivityFilter>[] = [
   { id: 'seeking', label: 'Seeking assistance', hint: 'Includes organizations that also provide' },
   { id: 'providing', label: 'Providing assistance', hint: 'Includes organizations that also seek' },
   { id: 'both', label: 'Both seeking and providing' },
+  { id: 'neither', label: 'Neither indicated', hint: 'Answered no to both questions on the roster' },
 ]
 
 export const SORT_OPTIONS: TaxonomyOption<SortOrder>[] = [
@@ -63,7 +86,8 @@ export const RECORD_STATUS_LABELS: Record<RecordStatus, { label: string; descrip
   },
   'imported-unverified': {
     label: 'Imported, not yet verified',
-    description: 'Imported from event registration and awaiting confirmation by the organization.',
+    description:
+      'Imported from the Capital Counties Digital Resource Fair participant roster and awaiting confirmation by the organization. Assistance status reflects what its representatives reported at the event.',
   },
   'illustrative-demo': {
     label: 'Illustrative example',
@@ -79,6 +103,13 @@ export const countyLabel = (id: CountyId): string => countyLabels.get(id) ?? id
 export const populationLabel = (id: PopulationId): string => populationLabels.get(id) ?? id
 export const supportAreaLabel = (id: SupportAreaId): string => supportAreaLabels.get(id) ?? id
 
+export const countyFilterLabel = (id: CountyFilter): string =>
+  id === 'all' ? 'All locations' : id === 'unspecified' ? UNSPECIFIED_COUNTY.label : countyLabel(id)
+export const populationFilterLabel = (id: PopulationFilter): string =>
+  id === 'unspecified' ? UNSPECIFIED_POPULATION.label : populationLabel(id)
+
 export const isCountyId = (v: string): v is CountyId => countyLabels.has(v as CountyId)
 export const isPopulationId = (v: string): v is PopulationId => populationLabels.has(v as PopulationId)
 export const isSupportAreaId = (v: string): v is SupportAreaId => supportAreaLabels.has(v as SupportAreaId)
+export const isCountyFilter = (v: string): v is CountyFilter => v === 'all' || v === 'unspecified' || isCountyId(v)
+export const isPopulationFilter = (v: string): v is PopulationFilter => v === 'unspecified' || isPopulationId(v)

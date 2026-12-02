@@ -11,6 +11,8 @@ interface StatusBadgesProps {
  * Seeking / Providing badges. Both badges are shown for organizations that do
  * both. Every badge carries text and an icon, so status is never conveyed by
  * color alone: "Providing" is a filled chip, "Seeking" is an outlined chip.
+ * Organizations that answered No to both show "Neither indicated"; those with
+ * no recorded answer show "Status not recorded".
  */
 export function StatusBadges({ organization, size = 'sm' }: StatusBadgesProps) {
   const { seekingAssistance, providingAssistance } = organization
@@ -18,9 +20,10 @@ export function StatusBadges({ organization, size = 'sm' }: StatusBadgesProps) {
   const iconSize = size === 'md' ? 16 : 14
 
   if (!seekingAssistance && !providingAssistance) {
+    const neither = seekingAssistance === false && providingAssistance === false
     return (
       <span className={cn('inline-flex items-center rounded-sm border border-line bg-white font-semibold text-ink-muted', sizeClasses)}>
-        Status not recorded
+        {neither ? 'Neither indicated' : 'Status not recorded'}
       </span>
     )
   }

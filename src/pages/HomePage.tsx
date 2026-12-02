@@ -5,24 +5,26 @@ import { HeroSearch } from '../components/home/HeroSearch.tsx'
 import { ButtonLink } from '../components/ui/Button.tsx'
 import { SectionHeading } from '../components/ui/SectionHeading.tsx'
 import { OrganizationGrid } from '../components/directory/OrganizationGrid.tsx'
-import { getFeaturedOrganizations, organizations } from '../data/organizations.ts'
+import { directoryStats, getFeaturedOrganizations, isDemoMode } from '../data/organizations.ts'
 import { directoryPath } from '../utils/urlState.ts'
 import { usePageTitle } from '../hooks/usePageTitle.ts'
 
+/** Quick searches correspond only to information the roster actually records. */
 const QUICK_LINKS = [
-  { label: 'Training providers', to: directoryPath({ activity: 'providing', supportAreas: ['digital-literacy', 'computer-training'] }) },
-  { label: 'Organizations seeking help', to: directoryPath({ activity: 'seeking' }) },
-  { label: 'Device programs', to: directoryPath({ supportAreas: ['device-assistance'] }) },
-  { label: 'AI education', to: directoryPath({ supportAreas: ['ai-education'] }) },
+  { label: 'Organizations seeking assistance', to: directoryPath({ activity: 'seeking' }) },
+  { label: 'Organizations providing assistance', to: directoryPath({ activity: 'providing' }) },
   { label: 'Serving older adults', to: directoryPath({ populations: ['older-adults'] }) },
-  { label: 'Serving English learners', to: directoryPath({ populations: ['english-learners'] }) },
+  { label: 'Serving youth', to: directoryPath({ populations: ['youth'] }) },
+  { label: 'Serving people with disabilities', to: directoryPath({ populations: ['disabilities'] }) },
+  { label: 'Serving English-language learners', to: directoryPath({ populations: ['english-learners'] }) },
+  { label: 'Serving low-income communities', to: directoryPath({ populations: ['low-income'] }) },
 ]
 
 const IDEAS = [
   {
     icon: HandHelping,
     title: 'Find Resources',
-    body: 'Discover organizations offering digital literacy training, technology assistance, and educational resources.',
+    body: 'Discover organizations that indicated they can provide assistance with digital access, skills, and inclusion.',
     to: directoryPath({ activity: 'providing' }),
     linkLabel: 'See providers',
   },
@@ -36,29 +38,38 @@ const IDEAS = [
   {
     icon: Handshake,
     title: 'Build Partnerships',
-    body: 'Connect organizations with complementary goals, services, and communities.',
+    body: 'Connect organizations with complementary goals, service areas, and communities.',
     to: '/collaborate',
     linkLabel: 'Explore collaboration options',
   },
 ]
 
 const STEPS = [
-  { icon: Compass, title: 'Explore organizations', body: 'Browse the directory of providers and community organizations.' },
-  { icon: ListFilter, title: 'Filter by location, resources, and needs', body: 'Narrow by county, population served, and support area.' },
-  { icon: Link2, title: 'Find potential partners', body: 'Compare what organizations provide with what others are looking for.' },
+  { icon: Compass, title: 'Explore organizations', body: 'Browse the organizations that took part in the fair.' },
+  { icon: ListFilter, title: 'Filter by location, population, and status', body: 'Narrow by county, communities served, and whether an organization is seeking or providing assistance.' },
+  { icon: Link2, title: 'Find potential partners', body: 'Compare organizations whose needs and offerings may complement yours.' },
   { icon: Mail, title: 'Contact them using approved information', body: 'Reach out through the public contact details each organization has approved.' },
 ]
 
 const SHORTCUTS = [
-  { label: 'Training providers in Montgomery County', to: directoryPath({ activity: 'providing', county: 'montgomery', supportAreas: ['digital-literacy', 'computer-training'] }) },
-  { label: "Organizations seeking help in Prince George's County", to: directoryPath({ activity: 'seeking', county: 'prince-georges' }) },
-  { label: 'Rural organizations in Frederick County', to: directoryPath({ county: 'frederick', populations: ['rural'] }) },
+  { label: 'Organizations providing assistance in Montgomery County', to: directoryPath({ activity: 'providing', county: 'montgomery' }) },
+  { label: "Organizations seeking assistance in Prince George's County", to: directoryPath({ activity: 'seeking', county: 'prince-georges' }) },
+  { label: 'Organizations serving rural communities in Frederick County', to: directoryPath({ county: 'frederick', populations: ['rural'] }) },
   { label: 'Organizations that both provide and seek assistance', to: directoryPath({ activity: 'both' }) },
+  { label: 'Organizations working throughout Maryland', to: directoryPath({ county: 'statewide' }) },
 ]
 
 export function HomePage() {
   usePageTitle()
   const featured = getFeaturedOrganizations()
+  const stats = [
+    { label: 'organizations listed', value: directoryStats.organizations, to: '/directory' },
+    { label: 'seeking assistance', value: directoryStats.seeking, to: directoryPath({ activity: 'seeking' }) },
+    { label: 'providing assistance', value: directoryStats.providing, to: directoryPath({ activity: 'providing' }) },
+    ...(directoryStats.participantRecords !== null
+      ? [{ label: 'participant records from the fair', value: directoryStats.participantRecords, to: '/about' }]
+      : []),
+  ]
 
   return (
     <>
@@ -70,8 +81,10 @@ export function HomePage() {
               Connecting organizations. Expanding digital opportunity.
             </h1>
             <p className="mt-4 max-w-2xl text-lg text-pale sm:text-xl">
-              Find digital resource providers, connect with community partners, and build collaborations across
-              Maryland&rsquo;s Capital Region.
+              The Capital Counties Digital Resource Network connects organizations providing and seeking digital
+              inclusion resources across Montgomery, Prince George&rsquo;s, and Frederick counties. Developed following
+              the Capital Counties Digital Resource Fair, the network supports ongoing collaboration, resource sharing,
+              and community partnerships.
             </p>
           </div>
           <div className="mt-8 max-w-4xl">
@@ -101,6 +114,33 @@ export function HomePage() {
               Find a Partner
             </Link>
           </div>
+        </Container>
+      </section>
+
+      {/* Summary figures, computed from the current dataset */}
+      <section aria-labelledby="stats-heading" className="border-b border-line bg-surface">
+        <Container className="py-5">
+          <h2 id="stats-heading" className="sr-only">
+            Directory at a glance
+          </h2>
+          <dl className="grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-4">
+            {stats.map((s) => (
+              <div key={s.label} className="flex flex-col">
+                <dt className="order-2 text-sm text-ink-muted">{s.label}</dt>
+                <dd className="text-2xl font-bold text-navy">
+                  <Link to={s.to} className="hover:underline">
+                    {s.value}
+                  </Link>
+                </dd>
+              </div>
+            ))}
+          </dl>
+          {!isDemoMode && (
+            <p className="mt-3 text-sm text-ink-muted">
+              Organization counts are based on what representatives reported at the fair. Participant records count
+              individual attendees; several may represent the same organization.
+            </p>
+          )}
         </Container>
       </section>
 
@@ -177,7 +217,11 @@ export function HomePage() {
           <div className="flex flex-wrap items-end justify-between gap-4">
             <SectionHeading
               title="From the directory"
-              description={`A preview of the ${organizations.length} organizations currently listed. Records marked “Illustrative example” are fictional placeholders.`}
+              description={
+                isDemoMode
+                  ? `A preview of the ${directoryStats.organizations} organizations currently listed. Records marked “Illustrative example” are fictional placeholders.`
+                  : `A preview of the ${directoryStats.organizations} organizations currently listed. Listings are drawn from the event roster and are awaiting verification by each organization.`
+              }
             />
             <ButtonLink to="/directory" variant="secondary">
               Open the full directory

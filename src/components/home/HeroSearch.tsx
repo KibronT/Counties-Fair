@@ -37,7 +37,7 @@ export function HeroSearch() {
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Training, devices, curriculum, older adults, Frederick…"
+            placeholder="Organization name, county, older adults, youth, veterans…"
             autoComplete="off"
             className="w-full rounded-md border border-line-strong py-2.5 pl-10 pr-3 text-base text-ink placeholder:text-ink-muted/80 focus:border-teal"
           />
