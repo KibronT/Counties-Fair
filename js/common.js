@@ -255,7 +255,7 @@
     { href: 'about.html', label: 'About', page: 'about' },
   ]
   function logoSvg() {
-    return '<svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="5" fill="#123D59"/><g stroke="#E7F0F4" stroke-width="2" fill="none" stroke-linecap="round"><line x1="9" y1="22" x2="16" y2="11"/><line x1="16" y1="11" x2="23" y2="22"/><line x1="9" y1="22" x2="23" y2="22"/></g><circle cx="16" cy="11" r="3.2" fill="#3A9BBD"/><circle cx="9" cy="22" r="3.2" fill="#E7F0F4"/><circle cx="23" cy="22" r="3.2" fill="#E7F0F4"/></svg>'
+    return '<img class="logo__mark" src="assets/logo-mark.png" width="40" height="40" alt="" />'
   }
   function logo(inverse) {
     return '<a class="logo' + (inverse ? ' logo--inverse' : '') + '" href="index.html" aria-label="Capital Counties Digital Resource Network, home">' + logoSvg() +

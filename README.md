@@ -82,6 +82,8 @@ private files under `data-private/` and any spreadsheet are git-ignored.
 
 ## Design
 
-Navy and teal only, Source Sans 3, sentence case, boxes reserved for clickable
+Colors follow the fair logo in `assets/`: blue carries the page, teal marks
+providing and verified, orange is the accent for calls to action and seeking
+(orange is never used as small text on white), Source Sans 3, sentence case, boxes reserved for clickable
 items, a single bright focus ring, and layouts that work from phone width up.
 All tokens are at the top of `styles.css`.
