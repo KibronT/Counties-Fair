@@ -10,3 +10,7 @@
 *.xls
 *.csv
 data-private/
+
+# Saved web pages used only as a source for photos. The photos in use are copied into assets/.
+Instagram*.html
+Instagram*_files/

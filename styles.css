@@ -414,15 +414,31 @@ img { max-width: 100%; }
 .about-aside dd { margin: 0; }
 .about-aside .small-p { margin-top: 0.75rem; font-size: 0.9rem; }
 
-/* ---------- fair logo ---------- */
-.fair { display: grid; gap: 1.5rem; align-items: center; }
-@media (min-width: 768px) { .fair { grid-template-columns: minmax(0, 26rem) 1fr; gap: 3rem; } }
-.fair__logo { display: block; width: 100%; max-width: 26rem; height: auto; }
+/* ---------- fair photos and logo ---------- */
+.fair { display: grid; gap: 2.5rem; align-items: center; }
+@media (min-width: 900px) { .fair { grid-template-columns: 1.15fr 1fr; gap: 4rem; } }
+.fair__photos { position: relative; padding: 0 2.5rem 3.5rem 0; }
+.fair__photos::before { content: ""; position: absolute; left: -0.75rem; top: -0.75rem; width: 38%; height: 45%; background: var(--teal); border-radius: var(--r-lg); }
+.fair__photo { display: block; object-fit: cover; border-radius: var(--r-lg); transition: transform 0.4s ease, box-shadow 0.4s ease, opacity 0.7s ease; }
+.fair__photo--main { position: relative; width: 100%; height: auto; aspect-ratio: 4 / 3; }
+.fair__photo--inset { position: absolute; right: 0; bottom: 0; width: 44%; height: auto; aspect-ratio: 1; object-position: 30% 40%; border: 5px solid #fff; box-shadow: 0 10px 28px rgba(6, 43, 74, 0.28); }
+.fair__photos:hover .fair__photo--main { transform: scale(1.015); }
+.fair__photos:hover .fair__photo--inset { transform: translate(-6px, -6px); box-shadow: 0 16px 36px rgba(6, 43, 74, 0.34); }
+.fair__logo { display: block; width: 100%; max-width: 19rem; height: auto; margin-bottom: 1.5rem; }
 .fair h2 { font-size: 1.5rem; }
-.fair p { margin-top: 0.5rem; max-width: 36rem; }
-.fair .text-link { margin-top: 0.75rem; }
-.fair-figure { margin: 1rem 0 0.5rem; padding: 1.25rem; background: #fff; border: 1px solid var(--line); border-radius: var(--r-md); }
-.fair-figure img { display: block; width: 100%; height: auto; }
+@media (min-width: 640px) { .fair h2 { font-size: 1.875rem; } }
+.fair p { margin-top: 0.5rem; max-width: 34rem; font-size: 1.125rem; }
+.fair .text-link { margin-top: 1rem; }
+.fair-photo { margin: 1rem 0 0.5rem; overflow: hidden; background: #fff; border: 1px solid var(--line); border-radius: var(--r-lg); }
+.fair-photo > img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 35%; }
+.fair-photo figcaption { padding: 1rem 1.25rem; border-top: 4px solid var(--orange); }
+.fair-photo figcaption img { display: block; width: 100%; max-width: 17rem; height: auto; }
+
+/* Fade-and-rise as a block scrolls into view. Only hidden once JS has opted in. */
+.js-reveal .reveal { opacity: 0; translate: 0 1.25rem; transition: opacity 0.7s ease, translate 0.7s ease, transform 0.4s ease, box-shadow 0.4s ease; }
+.js-reveal .reveal.is-visible { opacity: 1; translate: 0 0; }
+.js-reveal .fair__photo--inset.reveal { transition-delay: 0.15s; }
+@media (prefers-reduced-motion: reduce) { .js-reveal .reveal { opacity: 1; translate: 0 0; } }
 
 /* ---------- footer ---------- */
 .site-footer { margin-top: 4rem; background: var(--navy-deep); color: var(--pale); }

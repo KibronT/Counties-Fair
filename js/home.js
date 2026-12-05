@@ -21,5 +21,16 @@
       var picks = C.organizations.slice().sort(function (a, b) { return score(b) - score(a) || a.name.localeCompare(b.name, 'en', { sensitivity: 'base' }) }).slice(0, 3)
       featured.innerHTML = picks.map(function (o) { return C.orgCard(o, 'h3') }).join('')
     }
+    // Fade the fair photos in as they scroll into view.
+    var reveals = document.querySelectorAll('.reveal')
+    if (reveals.length && 'IntersectionObserver' in window) {
+      document.documentElement.classList.add('js-reveal')
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) { en.target.classList.add('is-visible'); io.unobserve(en.target) }
+        })
+      }, { threshold: 0.15 })
+      reveals.forEach(function (el) { io.observe(el) })
+    }
   })
 })()
